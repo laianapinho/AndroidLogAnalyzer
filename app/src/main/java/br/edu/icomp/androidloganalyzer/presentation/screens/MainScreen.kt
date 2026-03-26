@@ -8,11 +8,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -23,7 +22,7 @@ import br.edu.icomp.androidloganalyzer.presentation.viewmodel.LogViewModel
 fun MainScreen(
     logViewModel: LogViewModel = viewModel()
 ) {
-    val logs by logViewModel.logs
+    val logs = logViewModel.logs
 
     Column(
         modifier = Modifier
@@ -49,7 +48,7 @@ fun MainScreen(
             contentPadding = PaddingValues(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            items(logs) { log ->
+            itemsIndexed(logs) { _, log ->
                 LogItemCard(log = log)
             }
         }
