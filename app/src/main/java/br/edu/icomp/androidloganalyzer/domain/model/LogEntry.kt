@@ -5,5 +5,7 @@ data class LogEntry(
     val timestamp: String,
     val level: String,
     val tag: String,
-    val message: String
+    val message: String,
+    val category: LogCategory,
+    val insight: LogInsight
 )

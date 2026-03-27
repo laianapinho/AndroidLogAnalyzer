@@ -15,6 +15,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import br.edu.icomp.androidloganalyzer.presentation.components.DashboardSection
+import br.edu.icomp.androidloganalyzer.presentation.components.FilterChipRow
 import br.edu.icomp.androidloganalyzer.presentation.components.LogItemCard
 import br.edu.icomp.androidloganalyzer.presentation.viewmodel.LogViewModel
 
@@ -22,7 +24,9 @@ import br.edu.icomp.androidloganalyzer.presentation.viewmodel.LogViewModel
 fun MainScreen(
     logViewModel: LogViewModel = viewModel()
 ) {
-    val logs = logViewModel.logs
+    val logs = logViewModel.filteredLogs
+    val selectedFilter = logViewModel.selectedFilter
+    val summary = logViewModel.summary
 
     Column(
         modifier = Modifier
@@ -41,15 +45,35 @@ fun MainScreen(
             style = MaterialTheme.typography.bodyLarge
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            itemsIndexed(logs) { _, log ->
-                LogItemCard(log = log)
+        DashboardSection(summary = summary)
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        FilterChipRow(
+            selectedFilter = selectedFilter,
+            onFilterSelected = { filter ->
+                logViewModel.applyFilter(filter)
+            }
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        if (logs.isEmpty()) {
+            Text(
+                text = "Nenhum log encontrado para este filtro.",
+                style = MaterialTheme.typography.bodyMedium
+            )
+        } else {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                itemsIndexed(logs) { _, log ->
+                    LogItemCard(log = log)
+                }
             }
         }
     }

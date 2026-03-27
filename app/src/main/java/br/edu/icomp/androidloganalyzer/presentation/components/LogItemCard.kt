@@ -21,6 +21,7 @@ import br.edu.icomp.androidloganalyzer.domain.model.LogEntry
 
 @Composable
 fun LogItemCard(log: LogEntry) {
+
     val levelBackground = when (log.level.uppercase()) {
         "ERROR" -> MaterialTheme.colorScheme.errorContainer
         "WARNING" -> MaterialTheme.colorScheme.tertiaryContainer
@@ -75,11 +76,41 @@ fun LogItemCard(log: LogEntry) {
                     .padding(horizontal = 10.dp, vertical = 4.dp)
             )
 
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Text(
+                text = "Categoria: ${log.category.name}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary
+            )
+
             Spacer(modifier = Modifier.height(10.dp))
 
             Text(
                 text = log.message,
                 style = MaterialTheme.typography.bodyMedium
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Text(
+                text = "Resumo: ${log.insight.summary}",
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.Medium
+            )
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Text(
+                text = "Possível causa: ${log.insight.possibleCause}",
+                style = MaterialTheme.typography.bodySmall
+            )
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Text(
+                text = "Próximo passo: ${log.insight.nextStep}",
+                style = MaterialTheme.typography.bodySmall
             )
         }
     }
