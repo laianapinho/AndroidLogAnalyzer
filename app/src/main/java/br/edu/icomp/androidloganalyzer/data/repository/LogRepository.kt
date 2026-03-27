@@ -8,11 +8,11 @@ class LogRepository {
 
     fun getLogs(): List<LogEntry> {
         val rawLogs = listOf(
-            Quadruple(1, "10:15:23", "ERROR", "AndroidRuntime", "FATAL EXCEPTION: main"),
-            Quadruple(2, "10:16:02", "WARNING", "Network", "Unable to resolve host api.server.com"),
-            Quadruple(3, "10:17:11", "ERROR", "MyActivity", "java.lang.NullPointerException"),
-            Quadruple(4, "10:18:40", "WARNING", "System", "Permission denied while accessing resource"),
-            Quadruple(5, "10:20:05", "INFO", "Renderer", "Skipped 45 frames")
+            RawLogEntry(1, "10:15:23", "ERROR", "AndroidRuntime", "FATAL EXCEPTION: main"),
+            RawLogEntry(2, "10:16:02", "WARNING", "Network", "Unable to resolve host api.server.com"),
+            RawLogEntry(3, "10:17:11", "ERROR", "MyActivity", "java.lang.NullPointerException"),
+            RawLogEntry(4, "10:18:40", "WARNING", "System", "Permission denied while accessing resource"),
+            RawLogEntry(5, "10:20:05", "INFO", "Renderer", "Skipped 45 frames")
         )
 
         return rawLogs.map { raw ->
@@ -32,7 +32,7 @@ class LogRepository {
     }
 }
 
-data class Quadruple(
+data class RawLogEntry(
     val id: Int,
     val timestamp: String,
     val level: String,

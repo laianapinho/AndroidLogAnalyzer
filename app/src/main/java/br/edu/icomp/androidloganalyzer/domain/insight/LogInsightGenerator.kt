@@ -12,7 +12,7 @@ object LogInsightGenerator {
             LogCategory.CRASH -> LogInsight(
                 summary = "O aplicativo encontrou uma falha crítica e foi interrompido.",
                 possibleCause = "Uma exceção fatal ocorreu durante a execução principal.",
-                nextStep = "Verificar stack trace, Activity afetada e ponto exato da falha."
+                nextStep = "Verificar stack trace, Activity afetada e o ponto exato da falha."
             )
 
             LogCategory.NETWORK -> {

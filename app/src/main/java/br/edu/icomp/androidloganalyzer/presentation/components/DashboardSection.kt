@@ -53,7 +53,7 @@ fun DashboardSection(
         }
 
         SummaryCard(
-            title = "Top Category",
+            title = "Categoria dominante",
             value = summary.topCategory,
             modifier = Modifier.fillMaxWidth()
         )

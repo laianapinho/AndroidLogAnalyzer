@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,7 +22,6 @@ import br.edu.icomp.androidloganalyzer.domain.model.LogEntry
 
 @Composable
 fun LogItemCard(log: LogEntry) {
-
     val levelBackground = when (log.level.uppercase()) {
         "ERROR" -> MaterialTheme.colorScheme.errorContainer
         "WARNING" -> MaterialTheme.colorScheme.tertiaryContainer
@@ -38,8 +38,8 @@ fun LogItemCard(log: LogEntry) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 6.dp),
-        shape = RoundedCornerShape(16.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+        shape = RoundedCornerShape(18.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column(
             modifier = Modifier
@@ -53,38 +53,55 @@ fun LogItemCard(log: LogEntry) {
                 Text(
                     text = log.tag,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.Bold
                 )
 
                 Text(
                     text = log.timestamp,
-                    style = MaterialTheme.typography.bodySmall
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
             Spacer(modifier = Modifier.height(8.dp))
 
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = log.level,
+                    color = levelTextColor,
+                    style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier
+                        .background(
+                            color = levelBackground,
+                            shape = RoundedCornerShape(8.dp)
+                        )
+                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                )
+
+                Text(
+                    text = log.category.name,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .background(
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            shape = RoundedCornerShape(8.dp)
+                        )
+                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
             Text(
-                text = log.level,
-                color = levelTextColor,
+                text = "Mensagem do log",
                 style = MaterialTheme.typography.labelMedium,
-                modifier = Modifier
-                    .background(
-                        color = levelBackground,
-                        shape = RoundedCornerShape(8.dp)
-                    )
-                    .padding(horizontal = 10.dp, vertical = 4.dp)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            Spacer(modifier = Modifier.height(6.dp))
-
-            Text(
-                text = "Categoria: ${log.category.name}",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.primary
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(4.dp))
 
             Text(
                 text = log.message,
@@ -93,24 +110,52 @@ fun LogItemCard(log: LogEntry) {
 
             Spacer(modifier = Modifier.height(12.dp))
 
+            HorizontalDivider()
+
+            Spacer(modifier = Modifier.height(12.dp))
+
             Text(
-                text = "Resumo: ${log.insight.summary}",
-                style = MaterialTheme.typography.bodySmall,
+                text = "Resumo",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Text(
+                text = log.insight.summary,
+                style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium
             )
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             Text(
-                text = "Possível causa: ${log.insight.possibleCause}",
-                style = MaterialTheme.typography.bodySmall
+                text = "Possível causa",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(4.dp))
 
             Text(
-                text = "Próximo passo: ${log.insight.nextStep}",
-                style = MaterialTheme.typography.bodySmall
+                text = log.insight.possibleCause,
+                style = MaterialTheme.typography.bodyMedium
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Text(
+                text = "Próximo passo",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Text(
+                text = log.insight.nextStep,
+                style = MaterialTheme.typography.bodyMedium
             )
         }
     }

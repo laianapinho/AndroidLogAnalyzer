@@ -58,15 +58,24 @@ class LogViewModel : ViewModel() {
         val warnings = filteredLogs.count { it.level.equals("WARNING", ignoreCase = true) }
         val infos = filteredLogs.count { it.level.equals("INFO", ignoreCase = true) }
 
-        val groupedCategories = filteredLogs.groupingBy { it.category.name }.eachCount()
-        val mostFrequentCategory = groupedCategories.maxByOrNull { it.value }?.key ?: "NONE"
+        val grouped = filteredLogs.groupingBy { it.category.name }.eachCount()
+
+        val maxValue = grouped.maxOfOrNull { it.value } ?: 0
+
+        val topCategories = grouped.filter { it.value == maxValue }
+
+        val resultCategory = when {
+            topCategories.isEmpty() -> "NONE"
+            topCategories.size > 1 -> "EMPATE"
+            else -> topCategories.keys.first()
+        }
 
         summary = LogSummary(
             total = filteredLogs.size,
             errorCount = errors,
             warningCount = warnings,
             infoCount = infos,
-            topCategory = mostFrequentCategory
+            topCategory = resultCategory
         )
     }
 }
